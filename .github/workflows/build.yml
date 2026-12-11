@@ -1,7 +1,8 @@
 name: Compilar IPA iOS 7
 on: [push]
 
-jobs:build:
+jobs: 
+build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
