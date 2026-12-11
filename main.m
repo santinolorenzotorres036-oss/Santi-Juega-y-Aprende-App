@@ -1,1 +1,15 @@
-return UIApplicationMain(argc, argv, nil, NSStringFromClass([AppDelegate class]));
+#import
+<Foundation/Foundation.h>
+
+int
+main(int
+argc, const
+char *argv[]) {
+    @autoreleasepool
+{
+        NSLog(@"Iniciando
+en Linux");
+    }
+    return
+0;
+}
