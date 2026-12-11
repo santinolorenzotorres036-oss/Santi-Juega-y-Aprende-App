@@ -1,4 +1,5 @@
 @interface ViewController : UIViewController
+@property (nonatomic, strong) UILabel *subLabel
 @end
 
 @implementation ViewController
