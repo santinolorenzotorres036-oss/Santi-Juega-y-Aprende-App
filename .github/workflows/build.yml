@@ -1,0 +1,19 @@
+name: Compilar IPA iOS 7
+on: [push]
+
+jobs:
+  build:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar y empaquetar IPA
+        run: |
+          mkdir -p Payload/SantiJuegaApp.app
+          clang -arch armv7 -isysroot $(xcrun --sdk iphoneos --show-sdk-path) -miphoneos-version-min=7.0 -fobjc-arc -framework UIKit -framework Foundation main.m -o Payload/SantiJuegaApp.app/SantiJuegaApp
+          cp Info.plist Payload/SantiJuegaApp.app/Info.plist
+          zip -r SantiJuegaApp.ipa Payload
+      - name: Subir IPA listo
+        uses: actions/upload-artifact@v4
+        with:
+          name: SantiJuegaApp-IPA
+          path: SantiJuegaApp.ipa
