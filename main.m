@@ -1,1 +1,1 @@
-int main(int argc, const char * argv[]) { @autoreleasepool { NSLog(@"Iniciando en Linux"); } return 0; }
+return UIApplicationMain(argc, argv, nil, NSStringFromClass([AppDelegate class]));
