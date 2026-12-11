@@ -2,7 +2,7 @@
 
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
-        NSLog(@"Iniciando en Linux");
+        NSLog(@"Iniciando en Linux");;
     }
     return 0;
 }
