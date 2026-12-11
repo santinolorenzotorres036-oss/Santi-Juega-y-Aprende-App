@@ -6,7 +6,7 @@ jobs:
       steps:
       -uses: actions/checkout@v4
       -name: Compilar y empaquetar IPA
-       run: sudo apt-get update && sudo apt-get install -y clang && mkdir -p Payload/SantiJuegaApp.app clang -arch armv7 -isysroot $(xcrun --sdk iphoneos --show-sdk-path) -miphoneos-version-min=7.0 -fobjc-arc -framework UIKit -framework Foundation main.m -o Payload/SantiJuegaApp.app/SantiJuegaApp
+    run: sudo apt-get update && sudo apt-get install -y clang && mkdir -p Payload/SantiJuegaApp.app clang -arch armv7 -isysroot $(xcrun --sdk iphoneos --show-sdk-path) -miphoneos-version-min=7.0 -fobjc-arc -framework UIKit -framework Foundation main.m -o Payload/SantiJuegaApp.app/SantiJuegaApp
           cp Info.plist Payload/SantiJuegaApp.app/Info.plist
           zip -r SantiJuegaApp.ipa Payload
        - name: Subir IPA listo
