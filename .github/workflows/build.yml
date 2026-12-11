@@ -1,6 +1,6 @@
 #prueba
 name: Compilar IPA iOS 7
-on:[push]
+on: [push]
 jobs: 
     build:
     runs-on: ubuntu-latest
