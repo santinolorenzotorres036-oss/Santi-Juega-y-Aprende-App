@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Compilar y empaquetar IPA
-        run: -arch armv7
+        run: 
           clang main.m && mkdir -p Payload/SantiJuegaApp.app && clang main.m -o Payload/SantiJuegaApp.app/SantiJuegaApp
           cp Info.plist Payload/SantiJuegaApp.app/Info.plist
           zip -r SantiJuegaApp.ipa Payload
