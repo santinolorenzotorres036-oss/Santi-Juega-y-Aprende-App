@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compilar y empaquetar IPA
         run: |
-          && clang main.m && mkdir -p Payload/SantiJuegaApp.app && clang /usr/include main.m -o Payload/SantiJuegaApp.app/SantiJuegaApp
+          clang main.m && mkdir -p Payload/SantiJuegaApp.app && clang /usr/include main.m -o Payload/SantiJuegaApp.app/SantiJuegaApp
           cp Info.plist Payload/SantiJuegaApp.app/Info.plist
           zip -r SantiJuegaApp.ipa Payload
       - name: Subir IPA listo
