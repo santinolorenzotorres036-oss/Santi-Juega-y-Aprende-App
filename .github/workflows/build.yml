@@ -2,12 +2,13 @@ name: Compilar IPA iOS 7
 on: [push]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compilar y empaquetar IPA
-        run: 
-          clang main.m && mkdir -p Payload/SantiJuegaApp.app && clang main.m -o Payload/SantiJuegaApp.app/SantiJuegaApp
+      - name: Compilar y empaquetar para simulador
+        run: |
+          mkdir -p Payload/SantiJuegaApp.app
+          xcrun -sdk iphonesimulator clang -arch x86_64 -fobjc-arc -framework UIKit -framework Foundation main.m -o Payload/SantiJuegaApp.app/SantiJuegaApp
           cp Info.plist Payload/SantiJuegaApp.app/Info.plist
           zip -r SantiJuegaApp.ipa Payload
       - name: Subir IPA listo
