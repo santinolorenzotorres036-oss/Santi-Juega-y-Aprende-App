@@ -1,18 +1,27 @@
-name: Compilar IPA iOS 7
-on: [push]
+name: Build for Simulator
+
+on: [push, pull_request]
+
 jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Compilar y empaquetar para simulador
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build iOS Simulator App
         run: |
-          mkdir -p Payload/SantiJuegaApp.app
-          xcrun -sdk iphonesimulator clang -arch x86_64 -fobjc-arc -framework UIKit -framework Foundation main.m -o Payload/SantiJuegaApp.app/SantiJuegaApp
-          cp Info.plist Payload/SantiJuegaApp.app/Info.plist
-          zip -r SantiJuegaApp.ipa Payload
-      - name: Subir IPA listo
+          mkdir -p SimulatorBuild/SantiJuegaApp.app
+          xcrun -sdk iphonesimulator clang -arch x86_64 -fobjc-arc -framework UIKit -framework Foundation main.m -o SimulatorBuild/SantiJuegaApp.app/SantiJuegaApp
+          cp Info.plist SimulatorBuild/SantiJuegaApp.app/Info.plist
+
+      - name: Zip for Appetize
+        run: |
+          cd SimulatorBuild
+          zip -r ../SantiJuegaApp-Simulator.zip SantiJuegaApp.app
+
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SantiJuegaApp-IPA
-          path: SantiJuegaApp.ipa
+          name: SantiJuegaApp-Simulator
+          path: SantiJuegaApp-Simulator.zip
